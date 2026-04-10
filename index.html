@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>志木市デジタル回覧板</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #eef3f8;
+      color: #1b2d3f;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: #eef3f8;
+      padding-bottom: 24px;
+    }
+
+    .hero-wrap {
+      padding: 10px 8px 10px;
+    }
+
+    .hero-card {
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0,0,0,.10);
+      border: 2px solid #d9e2ec;
+    }
+
+    .hero-img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .board-wrap {
+      padding: 0 8px 18px;
+    }
+
+    .board-window {
+      background: #dfe8f2;
+      border: 3px solid #bfd0e2;
+      border-radius: 22px;
+      padding: 10px;
+      min-height: 60vh;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,.08);
+    }
+
+    .card {
+      background: #fff;
+      margin: 0 0 18px 0;
+      border-radius: 20px;
+      box-shadow: 0 4px 14px rgba(0,0,0,.08);
+      overflow: hidden;
+      border: 2px solid #d9e2ec;
+    }
+
+    .latest {
+      outline: 6px solid #ffd84d;
+    }
+
+    .badge {
+      display: inline-block;
+      margin: 16px 16px 0;
+      background: #e8f1ff;
+      color: #1c4c94;
+      font-size: 18px;
+      font-weight: 900;
+      padding: 10px 16px;
+      border-radius: 999px;
+    }
+
+    .meta {
+      padding: 16px 16px 0;
+    }
+
+    .date {
+      display: inline-block;
+      background: #eef4ff;
+      color: #1f4d95;
+      font-size: 18px;
+      font-weight: 900;
+      padding: 8px 14px;
+      border-radius: 999px;
+      margin: 0 10px 10px 0;
+    }
+
+    .title {
+      padding: 8px 16px 0;
+      font-size: 30px;
+      line-height: 1.5;
+      font-weight: 900;
+      color: #163556;
+      white-space: pre-wrap;
+    }
+
+    .media-wrap {
+      padding: 10px 8px 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .imgbox {
+      background: #e8eef5;
+      line-height: 0;
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid #d9e2ec;
+    }
+
+    .mainimg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .video-box {
+      background: #000;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid #d9e2ec;
+      width: 100%;
+      max-width: 560px;
+    }
+
+    .ratio916 {
+      position: relative;
+      width: 100%;
+      padding-top: 177.78%;
+      background: #000;
+    }
+
+    .ratio916 iframe,
+    .ratio916 video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #000;
+    }
+
+    .detail {
+      padding: 22px 16px 20px;
+      font-size: 32px;
+      line-height: 1.8;
+      font-weight: 900;
+      color: #1f2f40;
+      white-space: pre-wrap;
+    }
+
+    .btnrow {
+      padding: 0 16px 22px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 84px;
+      padding: 14px 24px;
+      border-radius: 16px;
+      font-size: 28px;
+      font-weight: 900;
+      text-decoration: none;
+      border: none;
+      box-sizing: border-box;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .btn-main {
+      background: #2757a5;
+      color: #fff;
+      flex: 1 1 240px;
+    }
+
+    .btn-sub {
+      background: #eef3f8;
+      color: #1a3658;
+      border: 2px solid #d3dce7;
+      flex: 1 1 180px;
+    }
+
+    .empty {
+      background: #fff;
+      border-radius: 20px;
+      border: 2px dashed #d6e1ed;
+      padding: 30px 20px;
+      font-size: 30px;
+      line-height: 1.8;
+      font-weight: 900;
+      color: #607487;
+    }
+
+    .error-box {
+      background: #fff3f3;
+      color: #9b1c1c;
+      border: 2px solid #f3c2c2;
+      border-radius: 18px;
+      padding: 20px;
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.7;
+      margin: 8px;
+      white-space: pre-wrap;
+    }
+
+    .loading {
+      background: #fff;
+      border-radius: 20px;
+      border: 2px solid #d9e2ec;
+      padding: 30px 20px;
+      font-size: 28px;
+      font-weight: 900;
+      color: #35506b;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .title { font-size: 26px; }
+      .detail { font-size: 24px; }
+      .btn { font-size: 24px; min-height: 78px; }
+      .date, .badge { font-size: 16px; }
+      .video-box { max-width: 520px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero-wrap">
+      <div class="hero-card">
+        <img
+          class="hero-img"
+          src="https://drive.google.com/thumbnail?id=1TBBGsm6XypE701Q6guwWm5RcuCUx5_s_&sz=w1600"
+          alt="志木市デジタル回覧板">
+      </div>
+    </div>
+
+    <div class="board-wrap">
+      <div id="boardWindow" class="board-window">
+        <div class="loading">読み込み中です...</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbwQ1HwtSQvJsWW8d2Pyf95E6o9MWo2Di84_01vMPqUS6CPebEd-qJwMYyRjCMTDwdcS/exec';
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function nl2br(str) {
+      return escapeHtml(str).replace(/\n/g, '<br>');
+    }
+
+    function extractYouTubeId(url) {
+      const s = String(url || '').trim();
+      if (!s) return '';
+      let m = s.match(/[?&]v=([a-zA-Z0-9_-]{6,})/);
+      if (m && m[1]) return m[1];
+      m = s.match(/youtu\.be\/([a-zA-Z0-9_-]{6,})/);
+      if (m && m[1]) return m[1];
+      m = s.match(/youtube\.com\/embed\/([a-zA-Z0-9_-]{6,})/);
+      if (m && m[1]) return m[1];
+      m = s.match(/youtube\.com\/shorts\/([a-zA-Z0-9_-]{6,})/);
+      if (m && m[1]) return m[1];
+      return '';
+    }
+
+    function toDrivePreviewUrl(url) {
+      const s = String(url || '').trim();
+      if (!s) return '';
+      if (s.includes('drive.google.com/thumbnail')) return '';
+      if (s.includes('uc?export=view')) return '';
+      if (s.includes('uc?id=')) return '';
+
+      let m = s.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (m && m[1]) return `https://drive.google.com/file/d/${m[1]}/preview`;
+
+      m = s.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      if (m && m[1] && s.includes('/file/d/')) {
+        return `https://drive.google.com/file/d/${m[1]}/preview`;
+      }
+
+      if (s.includes('drive.google.com/file/d/') && s.includes('/preview')) {
+        return s;
+      }
+
+      return '';
+    }
+
+    function isDirectVideoUrl(url) {
+      const s = String(url || '').trim().toLowerCase();
+      return s.includes('.mp4') || s.includes('.mov') || s.includes('.m4v') || s.includes('.webm') || s.includes('.ogg');
+    }
+
+    function buildMediaHtml(item) {
+      const mediaUrl = item.mediaUrl || '';
+      if (!mediaUrl) return '';
+
+      const yt = extractYouTubeId(mediaUrl);
+      if (yt) {
+        return `
+          <div class="media-wrap">
+            <div class="video-box">
+              <div class="ratio916">
+                <iframe
+                  src="https://www.youtube.com/embed/${escapeHtml(yt)}?playsinline=1&rel=0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen>
+                </iframe>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const drive = toDrivePreviewUrl(mediaUrl);
+      if (drive) {
+        return `
+          <div class="media-wrap">
+            <div class="video-box">
+              <div class="ratio916">
+                <iframe
+                  src="${escapeHtml(drive)}"
+                  allow="autoplay"
+                  allowfullscreen>
+                </iframe>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (isDirectVideoUrl(mediaUrl)) {
+        return `
+          <div class="media-wrap">
+            <div class="video-box">
+              <div class="ratio916">
+                <video controls playsinline preload="metadata" src="${escapeHtml(mediaUrl)}"></video>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      return '';
+    }
+
+    function buildImageHtml(item) {
+      if (!item.imageUrl) return '';
+      return `
+        <div class="media-wrap">
+          <div class="imgbox">
+            <img class="mainimg" src="${escapeHtml(item.imageUrl)}" alt="掲示板画像">
+          </div>
+        </div>
+      `;
+    }
+
+    function buildButtonsHtml(item) {
+      let html = '';
+      if (item.applyUrl) {
+        html += `<a href="${escapeHtml(item.applyUrl)}" class="btn btn-main" target="_blank" rel="noopener noreferrer">タップして申込みフォームへ</a>`;
+      }
+      if (item.homeUrl) {
+        html += `<a href="${escapeHtml(item.homeUrl)}" class="btn btn-sub" target="_blank" rel="noopener noreferrer">タップして詳細を見る（公式ページへ）</a>`;
+      }
+      return html ? `<div class="btnrow">${html}</div>` : '';
+    }
+
+    function buildCard(item, isLatest) {
+      return `
+        <div class="card ${isLatest ? 'latest' : ''}">
+          ${isLatest ? '<div class="badge">最新のお知らせ</div>' : ''}
+          <div class="meta">
+            ${item.date ? `<span class="date">${escapeHtml(item.date)}</span>` : ''}
+          </div>
+          ${item.title ? `<div class="title">${nl2br(item.title)}</div>` : ''}
+          ${buildMediaHtml(item) || buildImageHtml(item)}
+          ${item.detail ? `<div class="detail">${nl2br(item.detail)}</div>` : ''}
+          ${buildButtonsHtml(item)}
+        </div>
+      `;
+    }
+
+    async function loadBoard() {
+      const boardWindow = document.getElementById('boardWindow');
+
+      try {
+        const res = await fetch(`${GAS_URL}?mode=board`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'データ取得に失敗しました。');
+
+        const items = Array.isArray(data.items) ? data.items : [];
+
+        if (items.length === 0) {
+          boardWindow.innerHTML = '<div class="empty">表示できるお知らせがまだありません。</div>';
+          return;
+        }
+
+        boardWindow.innerHTML = items.map((item, idx) => buildCard(item, idx === 0)).join('');
+      } catch (err) {
+        boardWindow.innerHTML = `<div class="error-box">読み込みに失敗しました。\n${escapeHtml(err.message || String(err))}</div>`;
+      }
+    }
+
+    loadBoard();
+  </script>
+</body>
+</html>
